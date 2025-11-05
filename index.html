@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CODEWISE:The Code Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align:center; color:#4B0082; font-family:'Poppins', sans-serif;">
+  🚀 CODEWISE: <span style="color:#9370DB;">The Code Analyzer</span>
+</h1>
+<hr>
+
+        <form method="POST">
+            <textarea name="code" placeholder="Paste your Python code here..." required>{{ code }}</textarea>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if score is not none %}
+        <div class="result">
+            <h2>Readability Score: <span>{{ score }}</span></h2>
+            <ul>
+                {% for s in suggestions %}
+<li>{{ s|safe }}</li>
+{% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
